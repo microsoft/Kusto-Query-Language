@@ -543,6 +543,7 @@ namespace Kusto.Language
             SyntaxKind.ForkOperator,
             SyntaxKind.GetSchemaOperator,
             SyntaxKind.GraphMatchOperator,
+            SyntaxKind.TraceMatchOperator,
             SyntaxKind.GraphToTableOperator,
             SyntaxKind.InvokeOperator,
             SyntaxKind.JoinOperator,
