@@ -2336,7 +2336,8 @@ namespace Kusto.Language.Generators
         private static readonly string ShowContinuousExportResult =
             "(Name: string, ExternalTableName: string, Query: string, " +
             "ForcedLatency: timespan, IntervalBetweenRuns: timespan, CursorScopedTables: string, ExportProperties: string, " +
-            "LastRunTime: datetime, StartCursor: string, IsDisabled: bool, LastRunResult: string, ExportedTo: datetime, IsRunning: bool)";
+            "LastRunTime: datetime, StartCursor: string, IsDisabled: bool, LastRunResult: string, ExportedTo: datetime, IsRunning: bool, " +
+            "EndDateTime: datetime, HasReachedEndBound: bool)";
 
         public static readonly CommandInfo ShowContinuousExport =
             new CommandInfo(nameof(ShowContinuousExport),
