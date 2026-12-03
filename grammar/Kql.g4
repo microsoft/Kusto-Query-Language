@@ -172,6 +172,7 @@ afterPipeOperator:
     | getSchemaOperator
     | graphMarkComponentsOperator
     | graphMatchOperator
+    | traceMatchOperator
     | graphShortestPathsOperator
     | graphToTableOperator
     | invokeOperator
@@ -381,6 +382,23 @@ graphMatchPattern:
       Node=graphMatchPatternNode
     | UnnamedEdge=graphMatchPatternUnnamedEdge
     | NamedEdge=graphMatchPatternNamedEdge;
+
+traceMatchOperator:
+    TRACEMATCH
+    (Parameters+=relaxedQueryOperatorParameter)*
+    Patterns+=traceMatchPattern (',' Patterns+=traceMatchPattern)*
+    (WhereClause=graphMatchWhereClause)?
+    ;
+
+traceMatchPattern:
+    graphMatchPatternNode (traceMatchPatternEdge graphMatchPatternNode)*;
+
+traceMatchPatternEdge:
+      graphMatchPatternUnnamedEdge
+    | OpenBracket=(DASH_OPENBRACKET | LESSTHAN_DASH_OPENBRACKET)
+      Range=graphMatchPatternRange
+      CloseBracket=(CLOSEBRACKET_DASH_GREATERTHAN | CLOSEBRACKET_DASH)
+    ;
 
 graphMatchPatternNode:
     '(' Name=identifierOrKeywordOrEscapedName ')';

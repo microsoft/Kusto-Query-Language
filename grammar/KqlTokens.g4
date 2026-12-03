@@ -124,6 +124,7 @@ GRANNYASC: 'granny-asc';
 GRANNYDESC: 'granny-desc';
 GRAPHMARKCOMPONENTS: 'graph-mark-components';
 GRAPHMATCH: 'graph-match';
+TRACEMATCH: 'trace-match';
 GRAPHSHORTESTPATHS: 'graph-shortest-paths';
 GRAPHTOTABLE: 'graph-to-table';
 HAS: 'has';
