@@ -3,7 +3,6 @@
     <KustoProps Condition="Exists('..\..\Directory.Build.props')">true</KustoProps>
   </PropertyGroup>
   <PropertyGroup> 
-    <PlatformTarget>AnyCPU</PlatformTarget>
     <OutputType>Library</OutputType>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <DefineConstants>KUSTO_BUILD;$(DefineConstants)</DefineConstants>
