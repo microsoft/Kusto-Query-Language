@@ -2542,8 +2542,8 @@ namespace Kusto.Language.Generators
             new CommandInfo(nameof(ShowTableOperationsMirroringStatus),
                 "show table TableName=(<table> | '*') operations mirroring-status",
                 "(TableName: string, IsEnabled: bool, " +
-                "ExportProperties: string, ManagedIdentityIdentifier: string, IsExportRunning: bool, LastExportStartTime: datetime, " +
-                "LastExportResult: string, LastExportedDataTime: datetime)");
+                "ManagedIdentityIdentifier: string, IsExportRunning: bool, LastExportStartTime: datetime, " +
+                "LastExportResult: string, LastExportedDataTime: datetime, Latency: timespan, Status: string, StatusDetails: string)");
 
         public static readonly CommandInfo ShowTableOperationsMirroringExportedArtifacts =
             new CommandInfo(nameof(ShowTableOperationsMirroringExportedArtifacts),
