@@ -109,6 +109,9 @@ namespace Kusto.Language
         public static readonly QueryOperatorParameter Cycles =
             new QueryOperatorParameter("cycles", QueryOperatorParameterValueKind.Word, values: KustoFacts.CyclesKinds);
 
+        public static readonly QueryOperatorParameter SpansReturned =
+            new QueryOperatorParameter("spans_returned", QueryOperatorParameterValueKind.Word, values: new[] { "all", "matching" });
+
         public static readonly QueryOperatorParameter ShortestPathsOutputs =
             new QueryOperatorParameter("output", QueryOperatorParameterValueKind.Word, values: KustoFacts.ShortestPathsOutputs);
 
@@ -206,6 +209,11 @@ namespace Kusto.Language
         public static readonly IReadOnlyList<QueryOperatorParameter> GraphMatchParameters = new QueryOperatorParameter[]
         {
             Cycles.WithValues(KustoFacts.CyclesKinds),
+        }.ToReadOnly();
+
+        public static readonly IReadOnlyList<QueryOperatorParameter> TraceMatchParameters = new QueryOperatorParameter[]
+        {
+            SpansReturned,
         }.ToReadOnly();
 
         public static readonly IReadOnlyList<QueryOperatorParameter> GraphShortestPathsParameters = new QueryOperatorParameter[]

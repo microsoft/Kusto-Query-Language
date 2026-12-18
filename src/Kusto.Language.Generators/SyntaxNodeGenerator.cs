@@ -72,6 +72,11 @@ namespace Kusto.Language.Generator
         public bool Sealed;
 
         /// <summary>
+        /// Generate virtual visitor methods so existing visitor subclasses remain valid.
+        /// </summary>
+        public bool OptionalVisitor;
+
+        /// <summary>
         /// How to generate the constructor methods
         /// </summary>
         public ConstructorGenerationOptions ConstructionOptions = ConstructorGenerationOptions.Default;
@@ -325,7 +330,15 @@ namespace Kusto.Language.Generator
                 {
                     if (!c.Abstract)
                     {
-                        m_writer.WriteLine($"public abstract void Visit{c.Name}({c.Name} node);");
+                        if (c.OptionalVisitor)
+                        {
+                            m_writer.WriteScope($"public virtual void Visit{c.Name}({c.Name} node)", () =>
+                                m_writer.WriteLine("throw new NotSupportedException();"));
+                        }
+                        else
+                        {
+                            m_writer.WriteLine($"public abstract void Visit{c.Name}({c.Name} node);");
+                        }
                     }
                 }
             });
@@ -356,7 +369,15 @@ namespace Kusto.Language.Generator
                 {
                     if (!c.Abstract)
                     {
-                        m_writer.WriteLine($"public abstract TResult Visit{c.Name}({c.Name} node);");
+                        if (c.OptionalVisitor)
+                        {
+                            m_writer.WriteScope($"public virtual TResult Visit{c.Name}({c.Name} node)", () =>
+                                m_writer.WriteLine("throw new NotSupportedException();"));
+                        }
+                        else
+                        {
+                            m_writer.WriteLine($"public abstract TResult Visit{c.Name}({c.Name} node);");
+                        }
                     }
                 }
             });
