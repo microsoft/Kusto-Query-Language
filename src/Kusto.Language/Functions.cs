@@ -1000,6 +1000,22 @@ namespace Kusto.Language
                 .ConstantFoldable()
                 .WithResultNameKind(ResultNameKind.None);
 
+        public static readonly FunctionSymbol StartOfQuarter =
+            new FunctionSymbol("startofquarter", ScalarTypes.DateTime,
+                    new Parameter("date", ScalarTypes.DateTime),
+                    new Parameter("offset", ScalarTypes.Long, minOccurring: 0))
+                .ConstantFoldable()
+                .WithResultNameKind(ResultNameKind.None)
+                .Hide();
+
+        public static readonly FunctionSymbol EndOfQuarter =
+            new FunctionSymbol("endofquarter", ScalarTypes.DateTime,
+                    new Parameter("date", ScalarTypes.DateTime),
+                    new Parameter("offset", ScalarTypes.Long, minOccurring: 0))
+                .ConstantFoldable()
+                .WithResultNameKind(ResultNameKind.None)
+                .Hide();
+
         public static readonly FunctionSymbol StartOfYear =
             new FunctionSymbol("startofyear", ScalarTypes.DateTime,
                     new Parameter("date", ScalarTypes.DateTime),
@@ -1046,6 +1062,13 @@ namespace Kusto.Language
                     new Parameter("date", ScalarTypes.DateTime))
                 .ConstantFoldable()
                 .WithResultNameKind(ResultNameKind.None);
+
+        public static readonly FunctionSymbol GetQuarter =
+            new FunctionSymbol("getquarter", ScalarTypes.Int,
+                    new Parameter("date", ScalarTypes.DateTime))
+                .ConstantFoldable()
+                .WithResultNameKind(ResultNameKind.None)
+                .Hide();
 
         public static readonly FunctionSymbol DatePart =
             new FunctionSymbol("datepart", ScalarTypes.Int,
@@ -3859,13 +3882,16 @@ namespace Kusto.Language
             StartOfDay,
             StartOfWeek,
             StartOfMonth,
+            StartOfQuarter,
             StartOfYear,
             EndOfDay,
             EndOfWeek,
             EndOfMonth,
+            EndOfQuarter,
             EndOfYear,
             GetYear,
             GetMonth,
+            GetQuarter,
             DatePart,
             DatetimePart,
             Now,
