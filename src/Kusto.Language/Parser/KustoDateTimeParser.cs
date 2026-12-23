@@ -1201,6 +1201,9 @@ namespace Kusto.Language.Parsing
 
         private static bool IsValidDate(int year, int month, int day, int hour, int minute, int second)
         {
+            // An hour of 24 is rejected on purpose, even though .NET 11 accepts it as the end of the day: the service
+            // keeps the .NET 10 behavior. See the "End-of-day hour 24 compatibility (.NET 11)" region in
+            // Src/Common/Kusto.Cloud.Platform/Time/ExtendedDateTime.cs before changing this.
             return year >= 1 && year <= 9999
                 && month >= 1 && month <= 12
                 && day >= 1 && day <= GetDaysInMonth(year, month)
