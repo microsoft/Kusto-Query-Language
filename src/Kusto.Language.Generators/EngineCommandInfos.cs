@@ -2194,7 +2194,7 @@ namespace Kusto.Language.Generators
 
         public static readonly CommandInfo SetClusterRole =
             new CommandInfo(nameof(SetClusterRole),
-                $"set cluster {ClusterRole} {PrincipalsOrNoneClause}",
+                $"set cluster {ClusterRole} {PrincipalsOrNoneClause} [{PropertyList("PreserveManagedPrincipals")}]",
                 ShowPrincipalsResult);
 
         public static readonly CommandInfo AddDatabaseRole =
@@ -2209,7 +2209,7 @@ namespace Kusto.Language.Generators
 
         public static readonly CommandInfo SetDatabaseRole =
             new CommandInfo(nameof(SetDatabaseRole),
-                $"set database DatabaseName=<database> {DatabaseRole} {PrincipalsOrNoneClause}",
+                $"set database DatabaseName=<database> {DatabaseRole} {PrincipalsOrNoneClause} [{PropertyList("IsImmutable | PreserveManagedPrincipals")}]",
                 ShowPrincipalsResult);
 
         public static readonly CommandInfo AddTableRole =
