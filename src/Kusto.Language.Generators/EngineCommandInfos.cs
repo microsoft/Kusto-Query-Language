@@ -2685,7 +2685,7 @@ namespace Kusto.Language.Generators
                 "show activities",
                 "(ClientRequestId: string, ActivityId: guid, StartedOn: datetime, Duration: timespan, " +
                 "ActivityType: string, SubActivityType: string, State: string, Database: string, Entity: string, " +
-                "ActivityProperties: dynamic, TotalCpu: timespan, MemoryPeak: long, FailureReason: string)");
+                "ActivityProperties: dynamic, TotalCpu: timespan, MemoryPeakBytes: long, FailureReason: string)");
 
         public static readonly CommandInfo ShowQueries =
             new CommandInfo(nameof(ShowQueries),
