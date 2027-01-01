@@ -5856,6 +5856,20 @@ namespace Kusto.Language.Parsing
         #endregion
 
         #region GraphMatchOperator
+        private TraceMatchOperator ParseTraceMatchOperator()
+        {
+            if (ParseToken(SyntaxKind.TraceMatchKeyword) is SyntaxToken keyword)
+            {
+                var parameters = ParseQueryOperatorParameterList(s_traceMatchParameterMap, equalsNeeded: true);
+                var patterns = ParseCommaList(FnParseGraphMatchPattern, FnCreateMissingGraphMatchPattern, oneOrMore: true);
+                var whereClause = ParseWhereClause();
+
+                return new TraceMatchOperator(keyword, parameters, patterns, whereClause);
+            }
+
+            return null;
+        }
+
         private GraphMatchOperator ParseGraphMatchOperator()
         {
             if (ParseToken(SyntaxKind.GraphMatchKeyword) is SyntaxToken keyword)
@@ -6015,6 +6029,9 @@ namespace Kusto.Language.Parsing
 
         private static readonly IReadOnlyDictionary<string, QueryOperatorParameter> s_graphMatchParameterMap =
             CreateQueryOperatorParameterMap(QueryOperatorParameters.GraphMatchParameters);
+
+        private static readonly IReadOnlyDictionary<string, QueryOperatorParameter> s_traceMatchParameterMap =
+            CreateQueryOperatorParameterMap(QueryOperatorParameters.TraceMatchParameters);
 
         private static readonly IReadOnlyDictionary<string, QueryOperatorParameter> s_graphShortestPathsParameterMap =
             CreateQueryOperatorParameterMap(QueryOperatorParameters.GraphShortestPathsParameters);
@@ -6229,6 +6246,8 @@ namespace Kusto.Language.Parsing
                     return ParseMakeGraphOperator();
                 case SyntaxKind.GraphMatchKeyword:
                     return ParseGraphMatchOperator();
+                case SyntaxKind.TraceMatchKeyword:
+                    return ParseTraceMatchOperator();
                 case SyntaxKind.GraphShortestPathsKeyword:
                     return ParseGraphShortestPathsOperator();
                 case SyntaxKind.GraphToTableKeyword:
@@ -6308,6 +6327,7 @@ namespace Kusto.Language.Parsing
                 case SyntaxKind.FindKeyword:
                 case SyntaxKind.GetSchemaKeyword:
                 case SyntaxKind.GraphMatchKeyword:
+                case SyntaxKind.TraceMatchKeyword:
                 case SyntaxKind.GraphToTableKeyword:
                 case SyntaxKind.InvokeKeyword:
                 case SyntaxKind.JoinKeyword:

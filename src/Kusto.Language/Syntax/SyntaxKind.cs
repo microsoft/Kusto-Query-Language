@@ -730,6 +730,10 @@
         DirectiveBlock,
         SkippedTokens,
         InputTextToken,
-        Directive
+        Directive,
+
+        // Append new kinds to preserve the values used by existing consumers.
+        TraceMatchKeyword,
+        TraceMatchOperator
     }
 }

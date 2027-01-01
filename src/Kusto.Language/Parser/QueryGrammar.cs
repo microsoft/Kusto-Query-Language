@@ -3140,6 +3140,28 @@ namespace Kusto.Language.Parsing
                         (QueryOperator)new GraphShortestPathsOperator(keyword, parameters, patterns, whereClause, projectClause))
                 .WithTag("<graph-shortest-paths-operator>");
 
+            var TraceMatchPattern =
+                GraphMatchPattern.WithCompletion(
+                    new CompletionItem(CompletionKind.Syntax, "(a)"),
+                    new CompletionItem(CompletionKind.Syntax, "(a)-->(b)"),
+                    new CompletionItem(CompletionKind.Syntax, "(a)<--(b)"),
+                    new CompletionItem(CompletionKind.Syntax, "(a)--(b)"),
+                    new CompletionItem(CompletionKind.Syntax, "(a)-[*1..3]->(b)"));
+
+            var TraceMatchOperator =
+                Rule(
+                    Token(SyntaxKind.TraceMatchKeyword, CompletionKind.QueryPrefix),
+                    QueryParameterList(QueryOperatorParameters.TraceMatchParameters, equalsNeeded: true),
+                    CommaList(
+                        TraceMatchPattern,
+                        CreateMissingGraphMatchPattern,
+                        oneOrMore: true,
+                        endKinds: new[] { SyntaxKind.WhereKeyword }),
+                    Optional(WhereClause),
+                    (keyword, parameters, patterns, whereClause) =>
+                        (QueryOperator)new TraceMatchOperator(keyword, parameters, patterns, whereClause))
+                .WithTag("<trace-match-operator>");
+
             var PrePipeQueryOperator =
                 First(
                     EvaluateOperator,
@@ -3170,6 +3192,7 @@ namespace Kusto.Language.Parsing
                     ForkOperator,
                     GetSchemaOperator,
                     GraphMatchOperator,
+                    TraceMatchOperator,
                     GraphShortestPathsOperator,
                     GraphMarkComponentsOperator,
                     // currently hidden until we document this feature.

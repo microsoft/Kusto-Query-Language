@@ -2205,6 +2205,23 @@ namespace Kusto.Language.Generator
 
             new SyntaxNodeInfo
             {
+                Name = "TraceMatchOperator",
+                Doc = "Matches span patterns in traces. Semantic analysis is not yet supported.",
+                Base = "QueryOperator",
+                Sealed = true,
+                Kind = "TraceMatchOperator",
+                OptionalVisitor = true,
+                Properties = new []
+                {
+                    new SyntaxNodeProperty { Name="TraceMatchKeyword", Type="SyntaxToken", Completion="Keyword" },
+                    new SyntaxNodeProperty { Name="Parameters", Type="SyntaxList<NamedParameter>", Completion="None" },
+                    new SyntaxNodeProperty { Name="Patterns", Type="SyntaxList<SeparatedElement<GraphMatchPattern>>", Completion="Syntax" },
+                    new SyntaxNodeProperty { Name="WhereClause", Type="WhereClause", Optional=true, Completion="Syntax" }
+                }
+            },
+
+            new SyntaxNodeInfo
+            {
                 Name = "GraphShortestPathsOperator",
                 Doc = "",
                 Base = "QueryOperator",

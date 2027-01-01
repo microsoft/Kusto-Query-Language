@@ -39,6 +39,34 @@ In order to correctly distinguish between the two, you can request that the pars
 and identify for you which column is which.
 
 &nbsp;
+## Parsing trace-match syntax
+
+The parser recognizes `trace-match` with comma-separated graph-style span patterns,
+an optional `spans_returned = all` or `spans_returned = matching` parameter, and an
+optional `where` clause:
+
+```kql
+Traces
+| trace-match spans_returned = matching (a)-->(b), (a)-[*1..3]->(c)
+    where a.name == "request" and b.status.code == "Error"
+| take 10
+```
+
+`TraceMatchOperator` exposes `Parameters`, `Patterns` (using the existing
+`GraphMatchPattern` syntax nodes), and `WhereClause`. There is no inline `project`
+clause; projection can be written as a subsequent piped operator.
+
+This is syntax-only support. Span-field binding, parameter-value validation,
+pattern-shape validation, cross-node predicate restrictions, and execution
+(including span narrowing) are not implemented. Use `KustoCode.Parse` to inspect
+the syntax; successful parsing does not imply the query can be analyzed or executed.
+Editor features that require semantic analysis inside this operator are not yet
+supported.
+
+After generating the repository's standard T4 sources, run the focused syntax
+checks with `dotnet run --project tests\Kusto.Language.Syntax.Tests`.
+
+&nbsp;
 ## Parsing a query with semantic analysis enabled
 
 Semantic analysis is the process that determines what exactly all the names refer to 
